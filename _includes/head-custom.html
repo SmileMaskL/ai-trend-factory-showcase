@@ -1,3 +1,9 @@
 <!-- 모든 페이지 <head>에 들어가는 공통 코드 (GitHub Pages 기본 테마가 자동으로 불러옴) -->
 <meta name="google-adsense-account" content="ca-pub-4674765308814336">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4674765308814336" crossorigin="anonymous"></script>
+{% comment %}
+  2026-12-09: 애드센스 "가치가 별로 없는 콘텐츠" 대응.
+  날짜별 도구 폴더(README.md)는 자동 생성된 기술 메모라 검색 색인(noindex)에서 빼고,
+  이 쇼케이스 전체에서 광고 코드를 제거했다. 광고는 본 사이트(smilemaskl.github.io)의
+  계산기·생활 가이드처럼 직접 작성한 콘텐츠가 있는 페이지에만 둔다.
+{% endcomment %}
+{% if page.dir != "/" %}<meta name="robots" content="noindex, follow">{% endif %}
